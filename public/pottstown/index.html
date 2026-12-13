@@ -19,18 +19,14 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #1F2A37; back
     --light-gray: #F3F4F6;
     --med-gray: #6B7280;
     --dark-text: #1F2A37;
-    --green-tint: #ECFDF5;
-    --amber-tint: #FFFBEB;
-    --blue-tint: #EFF6FF;
-    --red-tint: #FEF2F2;
 }
 
-/* HERO */
+/* ── HERO ── */
 .hero {
     background: linear-gradient(135deg, #0F1724 0%, var(--navy) 50%, #1E3050 100%);
     color: var(--white);
     text-align: center;
-    padding: 5rem 2rem 4rem;
+    padding: 4.5rem 2rem 3rem;
     position: relative;
     overflow: hidden;
 }
@@ -42,18 +38,18 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #1F2A37; back
     background: radial-gradient(circle at 30% 50%, rgba(37,99,235,0.08) 0%, transparent 50%);
 }
 .hero h1 {
-    font-size: 3rem;
+    font-size: 2.8rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
     position: relative;
     letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
 }
 .hero .subtitle {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: var(--blue);
-    margin-bottom: 1.5rem;
     position: relative;
     font-weight: 300;
+    margin-bottom: 1.5rem;
 }
 .hero .accent-line {
     width: 200px;
@@ -62,210 +58,214 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #1F2A37; back
     margin: 0 auto 1.5rem;
     position: relative;
 }
-.hero .attribution {
+.hero .byline {
     color: #A0AEC0;
     font-size: 0.95rem;
     position: relative;
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
-/* LAYOUT */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-}
-
-/* SECTION DIVIDERS */
-.section-divider {
-    background: linear-gradient(135deg, #0F1724 0%, var(--navy) 100%);
-    color: var(--white);
-    text-align: center;
-    padding: 3rem 2rem;
-}
-.section-divider h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-}
-.section-divider .accent-line {
-    width: 150px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--blue), transparent);
-    margin: 0 auto 0.8rem;
-}
-.section-divider p {
-    color: #A0AEC0;
-    font-size: 1rem;
-    max-width: 700px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
-/* REPORT CARDS */
-.report-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-}
-@media (min-width: 768px) {
-    .report-grid { grid-template-columns: 1fr 1fr; }
-    .report-grid .full-width { grid-column: 1 / -1; }
-}
-
-.report-card {
+/* ── "WHAT'S ON THIS PAGE" QUICK LINKS ── */
+.jumpboard {
     background: var(--white);
-    border-radius: 12px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 2rem 1.5rem;
 }
-.report-card:hover {
-    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
+.jumpboard-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
 }
-
-.card-header {
-    padding: 1.2rem 1.5rem 0.8rem;
-    border-bottom: 3px solid var(--blue);
-    background: var(--navy);
+.jumpboard h2 {
+    font-size: 1.1rem;
+    color: var(--med-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
 }
-.card-header h3 {
-    color: var(--white);
-    font-size: 1.35rem;
-    font-weight: 700;
-}
-.card-header .sub {
-    color: #A0AEC0;
-    font-size: 0.85rem;
-    margin-top: 0.2rem;
-}
-.card-header.green { border-bottom-color: var(--green); }
-.card-header.amber { border-bottom-color: var(--amber); }
-.card-header.red { border-bottom-color: var(--red); }
-
-.card-body {
-    padding: 1.5rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-body p {
-    font-size: 0.92rem;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    color: var(--dark-text);
-}
-.card-body p:last-of-type { margin-bottom: 1.5rem; }
-
-/* KEY STATS ROW */
-.stats-row {
+.jump-links {
     display: flex;
     gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.jump-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--white);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.jump-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.jump-link svg { width: 22px; height: 22px; flex-shrink: 0; }
+.jump-council { background: var(--amber); }
+.jump-police { background: var(--green); }
+.jump-airport { background: var(--blue); }
+
+/* ── TOPIC SECTIONS ── */
+.topic {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2rem;
+}
+
+.topic-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+.topic-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.topic-icon svg { width: 28px; height: 28px; color: var(--white); }
+.topic-icon.amber { background: var(--amber); }
+.topic-icon.green { background: var(--green); }
+.topic-icon.blue { background: var(--blue); }
+
+.topic-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+.topic-desc {
+    font-size: 1rem;
+    color: var(--med-gray);
+    margin-bottom: 1.5rem;
+    padding-left: 68px; /* align with text after icon */
+}
+
+/* ── DOCUMENT ROWS ── */
+.doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.doc-row {
+    background: var(--white);
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+.doc-row:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.1);
+}
+.doc-row:hover .doc-arrow { opacity: 1; transform: translateX(3px); }
+
+.doc-type-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+}
+.badge-pdf { background: var(--red); }
+.badge-web { background: var(--green); }
+.badge-gov { background: #374151; }
+
+.doc-info { flex: 1; min-width: 0; }
+.doc-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.15rem;
+}
+.doc-meta {
+    font-size: 0.82rem;
+    color: var(--med-gray);
+}
+.doc-blurb {
+    font-size: 0.88rem;
+    color: #4B5563;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+}
+.doc-arrow {
+    color: var(--blue);
+    opacity: 0.3;
+    transition: opacity 0.15s, transform 0.15s;
+    flex-shrink: 0;
+}
+.doc-arrow svg { width: 20px; height: 20px; }
+
+/* ── HIGHLIGHT BOX (for key takeaways) ── */
+.highlight-strip {
+    display: flex;
+    gap: 0.75rem;
     flex-wrap: wrap;
     margin-bottom: 1.5rem;
 }
-.stat-box {
+.highlight {
     flex: 1;
-    min-width: 100px;
-    background: var(--light-gray);
+    min-width: 120px;
+    padding: 0.7rem 0.9rem;
     border-radius: 8px;
-    padding: 0.8rem;
     text-align: center;
 }
-.stat-box .stat-value {
-    font-size: 1.6rem;
+.highlight-value {
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
 }
-.stat-box .stat-label {
-    font-size: 0.75rem;
+.highlight-label {
+    font-size: 0.7rem;
     color: var(--med-gray);
-    margin-top: 0.2rem;
+    margin-top: 0.1rem;
 }
-.stat-box.navy .stat-value { color: var(--navy); }
-.stat-box.blue .stat-value { color: var(--blue); }
-.stat-box.green .stat-value { color: var(--green); }
-.stat-box.amber .stat-value { color: var(--amber); }
-.stat-box.red .stat-value { color: var(--red); }
+.hl-green { background: #ECFDF5; }
+.hl-green .highlight-value { color: var(--green); }
+.hl-amber { background: #FFFBEB; }
+.hl-amber .highlight-value { color: var(--amber); }
+.hl-red { background: #FEF2F2; }
+.hl-red .highlight-value { color: var(--red); }
+.hl-blue { background: #EFF6FF; }
+.hl-blue .highlight-value { color: var(--blue); }
+.hl-navy { background: var(--light-gray); }
+.hl-navy .highlight-value { color: var(--navy); }
 
-/* GRADE BOXES */
-.grade-row {
-    display: flex;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+/* ── SECTION SEPARATORS ── */
+.sep {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
-.grade-box {
-    flex: 1;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    padding: 0.6rem 0.5rem;
-    text-align: center;
-}
-.grade-box .grade {
-    font-size: 1.8rem;
-    font-weight: 700;
-    line-height: 1.1;
-}
-.grade-box .grade-label {
-    font-size: 0.65rem;
-    color: var(--med-gray);
-    margin-top: 0.15rem;
-    line-height: 1.3;
-}
-.grade-blue .grade { color: var(--navy); }
-.grade-red .grade { color: var(--red); }
-.grade-amber .grade { color: var(--amber); }
-.grade-green .grade { color: var(--green); }
-
-/* BUTTONS */
-.card-actions {
-    margin-top: auto;
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
-    cursor: pointer;
+.sep hr {
     border: none;
-}
-.btn-primary {
-    background: var(--blue);
-    color: var(--white);
-}
-.btn-primary:hover { background: #1D4ED8; }
-.btn-secondary {
-    background: var(--light-gray);
-    color: var(--dark-text);
-    border: 1px solid #E5E7EB;
-}
-.btn-secondary:hover { background: #E5E7EB; }
-.btn-green {
-    background: var(--green);
-    color: var(--white);
-}
-.btn-green:hover { background: #047857; }
-
-.btn svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
+    border-top: 1px solid #E5E7EB;
 }
 
-/* FOOTER */
+/* ── FOOTER ── */
 .site-footer {
     background: var(--navy);
     color: #A0AEC0;
@@ -273,358 +273,232 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #1F2A37; back
     padding: 2.5rem 1.5rem;
     font-size: 0.85rem;
     line-height: 1.7;
+    margin-top: 2rem;
 }
 .site-footer strong { color: var(--white); }
 
-/* CALLOUT */
-.callout {
-    padding: 1rem 1.2rem;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
-.callout-blue { background: var(--blue-tint); border: 1px solid #B4C6E7; }
-.callout-amber { background: var(--amber-tint); border: 1px solid var(--amber); }
-.callout-green { background: var(--green-tint); border: 1px solid var(--green); }
-
-/* NAV BAR */
-.nav-bar {
-    background: var(--navy);
-    border-bottom: 2px solid var(--blue);
-    padding: 0.8rem 1.5rem;
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-.nav-bar a {
-    color: #A0AEC0;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.3rem 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-}
-.nav-bar a:hover {
-    color: var(--white);
-    border-bottom-color: var(--blue);
-}
-
-/* RESPONSIVE */
-@media (max-width: 600px) {
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
     .hero h1 { font-size: 2rem; }
-    .hero .subtitle { font-size: 1.15rem; }
-    .grade-row { gap: 0.4rem; }
-    .grade-box .grade { font-size: 1.3rem; }
-    .stats-row { flex-direction: column; }
-    .nav-bar { gap: 1rem; }
+    .hero .subtitle { font-size: 1.1rem; }
+    .jump-links { flex-direction: column; align-items: center; }
+    .jump-link { width: 100%; max-width: 300px; justify-content: center; }
+    .topic-desc { padding-left: 0; }
+    .doc-row { flex-direction: column; align-items: flex-start; text-align: left; }
+    .doc-arrow { display: none; }
+    .highlight-strip { flex-direction: column; }
+    .highlight { min-width: unset; }
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nav-bar">
-    <a href="#council">Council Report Card</a>
-    <a href="#police">Police Statistics</a>
-    <a href="#airport">Municipal Airport (N47)</a>
-</nav>
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- HERO                                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
-<!-- HERO -->
 <header class="hero">
     <h1>Pottstown Borough</h1>
     <div class="subtitle">2026 Citizen Reports</div>
     <div class="accent-line"></div>
-    <p class="attribution">Independent, evidence-based analysis of Pottstown Borough governance, public safety, and municipal assets. Built from public records, measured against the data. Prepared by Cliff Jurkiewicz, resident of Pottstown.</p>
+    <p class="byline">Independent, evidence-based analysis by Cliff Jurkiewicz, resident of Pottstown.</p>
 </header>
 
 
-<!-- ============================================================ -->
-<!-- SECTION 1: BOROUGH COUNCIL REPORT CARD                        -->
-<!-- ============================================================ -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- QUICK JUMP                                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
-<section id="council" class="section-divider">
-    <h2>Borough Council Report Card</h2>
-    <div class="accent-line"></div>
-    <p>Thirteen grades across four areas, built from the Borough's own posted agendas and minutes for twenty-three meetings, measured against the Pennsylvania Borough Code.</p>
+<nav class="jumpboard">
+    <div class="jumpboard-inner">
+        <h2>Three reports on this page</h2>
+        <div class="jump-links">
+            <a href="#council" class="jump-link jump-council">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Council Report Card
+            </a>
+            <a href="#police" class="jump-link jump-police">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Police Statistics
+            </a>
+            <a href="#airport" class="jump-link jump-airport">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                Municipal Airport
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- 1. COUNCIL REPORT CARD                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+
+<section id="council" class="topic">
+    <div class="topic-header">
+        <div class="topic-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h2>Borough Council Report Card</h2>
+    </div>
+    <p class="topic-desc">How is Council doing? Thirteen grades across four areas, built from the Borough's own agendas and minutes. Overall grade: <strong>C+</strong>.</p>
+
+    <div class="highlight-strip">
+        <div class="highlight hl-navy">
+            <div class="highlight-value">C+</div>
+            <div class="highlight-label">overall grade</div>
+        </div>
+        <div class="highlight hl-green">
+            <div class="highlight-value">94%</div>
+            <div class="highlight-label">councilor seats filled</div>
+        </div>
+        <div class="highlight hl-amber">
+            <div class="highlight-value">3 / 11</div>
+            <div class="highlight-label">promises kept</div>
+        </div>
+        <div class="highlight hl-red">
+            <div class="highlight-value">$81M</div>
+            <div class="highlight-label">tax base lost since 2007</div>
+        </div>
+    </div>
+
+    <div class="doc-list">
+        <a href="council_report_card_2026_summary.pdf" target="_blank" class="doc-row">
+            <div class="doc-type-badge badge-pdf">PDF</div>
+            <div class="doc-info">
+                <div class="doc-title">Report Card: Summary</div>
+                <div class="doc-meta">2 pages &middot; Resident Brief &middot; Start here</div>
+                <div class="doc-blurb">What's working, what's not, the fiscal squeeze, and four things that would move the grade to a B plus.</div>
+            </div>
+            <div class="doc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+
+        <a href="council_report_card_2026.pdf" target="_blank" class="doc-row">
+            <div class="doc-type-badge badge-pdf">PDF</div>
+            <div class="doc-info">
+                <div class="doc-title">Report Card: Full Report</div>
+                <div class="doc-meta">29 pages &middot; Detailed analysis with all evidence</div>
+                <div class="doc-blurb">The complete record: attendance, budget, taxes, quality of life, safety, conduct, all thirteen grades, and what would move the needle.</div>
+            </div>
+            <div class="doc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+    </div>
 </section>
 
-<div class="container">
-    <div class="report-grid">
+<div class="sep"><hr></div>
 
-        <!-- SUMMARY (Resident Brief) -->
-        <div class="report-card">
-            <div class="card-header amber">
-                <h3>2026 Report Card: Summary</h3>
-                <div class="sub">Resident Brief &mdash; 2 pages</div>
-            </div>
-            <div class="card-body">
-                <div class="grade-row">
-                    <div class="grade-box grade-blue">
-                        <div class="grade">B-</div>
-                        <div class="grade-label">Statutory job</div>
-                    </div>
-                    <div class="grade-box grade-red">
-                        <div class="grade">C</div>
-                        <div class="grade-label">Setting direction</div>
-                    </div>
-                    <div class="grade-box grade-blue">
-                        <div class="grade">B-</div>
-                        <div class="grade-label">Serving residents</div>
-                    </div>
-                    <div class="grade-box grade-amber">
-                        <div class="grade">C+</div>
-                        <div class="grade-label">How the body works</div>
-                    </div>
-                </div>
 
-                <div class="callout callout-amber">
-                    <strong>Overall: C+</strong> &mdash; They run the borough competently. They do not steer it. Nine of thirteen areas are flat or improving. The two that are slipping are conflict and what the borough owes.
-                </div>
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- 2. POLICE STATISTICS                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
-                <div class="stats-row">
-                    <div class="stat-box navy">
-                        <div class="stat-value">$64.08M</div>
-                        <div class="stat-label">2027 budget adopted</div>
-                    </div>
-                    <div class="stat-box green">
-                        <div class="stat-value">94%</div>
-                        <div class="stat-label">seats filled</div>
-                    </div>
-                    <div class="stat-box amber">
-                        <div class="stat-value">3 / 11</div>
-                        <div class="stat-label">promises closed</div>
-                    </div>
-                    <div class="stat-box red">
-                        <div class="stat-value">$81M</div>
-                        <div class="stat-label">tax base fall since 2007</div>
-                    </div>
-                </div>
-
-                <p>The two-page brief covers what's working, what's not, the fiscal squeeze, and four things that would move the grade to a B plus. Start here.</p>
-
-                <div class="card-actions">
-                    <a href="council_report_card_2026_summary.pdf" class="btn btn-primary" target="_blank">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9,15 12,18 15,15"/></svg>
-                        Read Summary (PDF)
-                    </a>
-                </div>
-            </div>
+<section id="police" class="topic">
+    <div class="topic-header">
+        <div class="topic-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-
-        <!-- DETAILED (Full Report Card) -->
-        <div class="report-card">
-            <div class="card-header">
-                <h3>2026 Report Card: Full Report</h3>
-                <div class="sub">Detailed analysis &mdash; 29 pages</div>
-            </div>
-            <div class="card-body">
-                <p>The complete evidence behind all thirteen grades. Every claim sourced to the Borough's own posted agendas and minutes. Twelve sections covering attendance, budget, taxes, quality of life, safety, conduct, and what would move the needle.</p>
-
-                <p><strong>What's inside:</strong></p>
-                <div style="font-size:0.85rem;line-height:1.8;margin-bottom:1.5rem;columns:2;column-gap:1.5rem">
-                    <div>01. What a borough council is for</div>
-                    <div>02. Who shows up</div>
-                    <div>03. Decisions that stick</div>
-                    <div>04. Setting direction</div>
-                    <div>05. Taxes, budget, and the base</div>
-                    <div>06. What the borough owes</div>
-                    <div>07. Conduct, conflict, and the courts</div>
-                    <div>08. Quality of life and access</div>
-                    <div>09. Safety and follow-through</div>
-                    <div>10. All thirteen grades</div>
-                    <div>11. What would move this to B+</div>
-                    <div>12. Method and disagreements</div>
-                </div>
-
-                <div class="callout callout-blue">
-                    <strong>Disclosure:</strong> This report draws on earlier work by its author, including a volunteer ten-year analysis of borough police records presented to council on 13 July 2026. Each instance is identified at the point where it is used.
-                </div>
-
-                <div class="card-actions">
-                    <a href="council_report_card_2026.pdf" class="btn btn-primary" target="_blank">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9,15 12,18 15,15"/></svg>
-                        Read Full Report (PDF)
-                    </a>
-                </div>
-            </div>
-        </div>
-
+        <h2>Police Statistics</h2>
     </div>
-</div>
+    <p class="topic-desc">A decade of Pottstown public safety data: crime trends, calls for service, staffing, the budget, and how we compare to peer boroughs.</p>
 
+    <div class="highlight-strip">
+        <div class="highlight hl-green">
+            <div class="highlight-value">-30.5%</div>
+            <div class="highlight-label">serious crime (decade)</div>
+        </div>
+        <div class="highlight hl-amber">
+            <div class="highlight-value">+21.2%</div>
+            <div class="highlight-label">calls for service</div>
+        </div>
+        <div class="highlight hl-red">
+            <div class="highlight-value">42</div>
+            <div class="highlight-label">active officers (of 48)</div>
+        </div>
+        <div class="highlight hl-red">
+            <div class="highlight-value">+35%</div>
+            <div class="highlight-label">theft in 2026</div>
+        </div>
+    </div>
 
-<!-- ============================================================ -->
-<!-- SECTION 2: POLICE STATISTICS                                   -->
-<!-- ============================================================ -->
-
-<section id="police" class="section-divider">
-    <h2>Pottstown Police Statistics</h2>
-    <div class="accent-line"></div>
-    <p>A decade of public safety data: crime, calls for service, staffing, budget, and how Pottstown compares.</p>
+    <div class="doc-list">
+        <a href="../police_stats/pottstown.html" class="doc-row">
+            <div class="doc-type-badge badge-web">WEB</div>
+            <div class="doc-info">
+                <div class="doc-title">Public Safety: A Decade of Data (2015&ndash;2025)</div>
+                <div class="doc-meta">Interactive webpage &middot; Updated through October 2026</div>
+                <div class="doc-blurb">Ten sections covering crime, calls, overdoses, staffing, budget, peer comparisons, and what residents can do. Crime is at historic lows. Calls are at historic highs. The one problem is theft.</div>
+            </div>
+            <div class="doc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+    </div>
 </section>
 
-<div class="container">
-    <div class="report-grid">
+<div class="sep"><hr></div>
 
-        <div class="report-card full-width">
-            <div class="card-header green">
-                <h3>Public Safety: A Decade of Data (2015&ndash;2025)</h3>
-                <div class="sub">Interactive report with 2026 year-to-date updates</div>
-            </div>
-            <div class="card-body">
-                <div class="stats-row">
-                    <div class="stat-box green">
-                        <div class="stat-value">-30.5%</div>
-                        <div class="stat-label">Part I crime (decade)</div>
-                    </div>
-                    <div class="stat-box amber">
-                        <div class="stat-value">+21.2%</div>
-                        <div class="stat-label">calls for service</div>
-                    </div>
-                    <div class="stat-box red">
-                        <div class="stat-value">42</div>
-                        <div class="stat-label">active officers (of 48 budgeted)</div>
-                    </div>
-                    <div class="stat-box navy">
-                        <div class="stat-value">$439</div>
-                        <div class="stat-label">police cost per resident</div>
-                    </div>
-                    <div class="stat-box red">
-                        <div class="stat-value">+35%</div>
-                        <div class="stat-label">theft in 2026</div>
-                    </div>
-                </div>
 
-                <p>Ten sections covering Part I crime trends, calls for service, the overdose crisis, staffing and workload, budget breakdown, peer comparisons, and what residents can do. Built from PPD UCR 10-year dataset with verified 2026 monthly data through October.</p>
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- 3. MUNICIPAL AIRPORT (N47)                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
-                <p>Crime is at historic lows. Calls are at historic highs. The department is doing more with fewer people than at any point in the last decade. The one problem: theft is up 35% and driving the only increase in Part I crime.</p>
-
-                <div class="card-actions">
-                    <a href="../police_stats/pottstown.html" class="btn btn-green">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        Open Interactive Report
-                    </a>
-                </div>
-            </div>
+<section id="airport" class="topic">
+    <div class="topic-header">
+        <div class="topic-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
         </div>
-
+        <h2>Municipal Airport (N47)</h2>
     </div>
-</div>
+    <p class="topic-desc">Council is considering the future of Pottstown's municipal airport. These reports make the case for an evidence-based review before any closure decision.</p>
 
+    <div class="highlight-strip">
+        <div class="highlight hl-navy">
+            <div class="highlight-value">$9.2M</div>
+            <div class="highlight-label">annual economic output</div>
+        </div>
+        <div class="highlight hl-green">
+            <div class="highlight-value">63</div>
+            <div class="highlight-label">jobs (PennDOT study)</div>
+        </div>
+        <div class="highlight hl-blue">
+            <div class="highlight-value">90&ndash;95%</div>
+            <div class="highlight-label">federal grant leverage</div>
+        </div>
+        <div class="highlight hl-amber">
+            <div class="highlight-value">2,704 ft</div>
+            <div class="highlight-label">paved runway</div>
+        </div>
+    </div>
 
-<!-- ============================================================ -->
-<!-- SECTION 3: MUNICIPAL AIRPORT (N47)                             -->
-<!-- ============================================================ -->
+    <div class="doc-list">
+        <a href="n47_analysis_2026.pdf" target="_blank" class="doc-row">
+            <div class="doc-type-badge badge-pdf">PDF</div>
+            <div class="doc-info">
+                <div class="doc-title">N47: Public Comment &amp; Strategic Analysis</div>
+                <div class="doc-meta">29 pages &middot; Prepared for December 14, 2026 Council Meeting</div>
+                <div class="doc-blurb">An evidence-based assessment: fiscal realities, grant obligations, economic projections, case studies from peer airports, and why Council should commission an independent study before deciding.</div>
+            </div>
+            <div class="doc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
 
-<section id="airport" class="section-divider">
-    <h2>Pottstown Municipal Airport (N47)</h2>
-    <div class="accent-line"></div>
-    <p>Strategic preservation, fiscal realities, and the case for an evidence-based review before any closure decision.</p>
+        <a href="faa_uas_compendium_2026.pdf" target="_blank" class="doc-row">
+            <div class="doc-type-badge badge-gov">FAA</div>
+            <div class="doc-info">
+                <div class="doc-title">FAA Aerospace Forecast: UAS &amp; Advanced Air Mobility</div>
+                <div class="doc-meta">Federal reference document &middot; Compendium 2026&ndash;2046</div>
+                <div class="doc-blurb">The official FAA forecast for drones and advanced air mobility. This is the federal data behind the N47 analysis: remote pilot certifications up 27%, large drone fleet up 569% by 2030. Airports with active runways are positioned to serve this growth.</div>
+            </div>
+            <div class="doc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+    </div>
 </section>
 
-<div class="container">
-    <div class="report-grid">
 
-        <!-- N47 Analysis Packet -->
-        <div class="report-card">
-            <div class="card-header red">
-                <h3>N47: Public Comment &amp; Analysis</h3>
-                <div class="sub">Prepared for December 14, 2026 Council Meeting &mdash; 29 pages</div>
-            </div>
-            <div class="card-body">
-                <div class="stats-row">
-                    <div class="stat-box navy">
-                        <div class="stat-value">$9.20M</div>
-                        <div class="stat-label">annual economic output</div>
-                    </div>
-                    <div class="stat-box green">
-                        <div class="stat-value">90&ndash;95%</div>
-                        <div class="stat-label">grant leverage on capital</div>
-                    </div>
-                    <div class="stat-box blue">
-                        <div class="stat-value">63</div>
-                        <div class="stat-label">jobs (PennDOT baseline)</div>
-                    </div>
-                    <div class="stat-box amber">
-                        <div class="stat-value">$11.5&ndash;35M+</div>
-                        <div class="stat-label">projected upside (5&ndash;10 yr)</div>
-                    </div>
-                </div>
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
-                <p>An evidence-based assessment arguing that Council should commission an independent, audited study with balanced scope before any closure decision. Part I covers the public comment remarks. Part II provides a supplemental policy, fiscal, and strategic assessment across 11 sections.</p>
-
-                <p><strong>Core argument:</strong> N47 is a scarce public infrastructure asset &mdash; a cornered resource whose 2,704-foot paved runway, taxiways, and protected airspace cannot be rebuilt once demolished. Converting it to generic commercial property trades one set of challenges for another while surrendering a strategic advantage no competitor can replicate.</p>
-
-                <div class="callout callout-amber">
-                    <strong>Requested action:</strong> Commission an audited, balanced study covering closure costs, retention scenarios, grant obligations, a net tax-base comparison, and timing. Name an ad hoc committee. Make no closure decision until the study reports.
-                </div>
-
-                <div class="card-actions">
-                    <a href="n47_analysis_2026.pdf" class="btn btn-primary" target="_blank">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9,15 12,18 15,15"/></svg>
-                        Read Full Packet (PDF)
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- FAA UAS Compendium -->
-        <div class="report-card">
-            <div class="card-header">
-                <h3>FAA Aerospace Forecast: UAS &amp; AAM</h3>
-                <div class="sub">Federal reference document &mdash; Compendium to FAA Aerospace Forecast 2026&ndash;2046</div>
-            </div>
-            <div class="card-body">
-                <div class="stats-row">
-                    <div class="stat-box blue">
-                        <div class="stat-value">493,396</div>
-                        <div class="stat-label">remote pilot certs (2025)</div>
-                    </div>
-                    <div class="stat-box green">
-                        <div class="stat-value">628,600</div>
-                        <div class="stat-label">forecast by 2030 (+27%)</div>
-                    </div>
-                    <div class="stat-box navy">
-                        <div class="stat-value">424,516</div>
-                        <div class="stat-label">active Part 107 aircraft</div>
-                    </div>
-                    <div class="stat-box amber">
-                        <div class="stat-value">55,509</div>
-                        <div class="stat-label">large drones by 2030</div>
-                    </div>
-                </div>
-
-                <p>The FAA's official compendium on emerging aviation entrants: Unmanned Aircraft Systems (UAS) and Advanced Air Mobility (AAM). This is the federal data behind the N47 analysis's demand forecasts. Covers recreational and commercial drone fleets, remote pilot certifications, operator surveys, UAS imports, and AAM projections through 2046.</p>
-
-                <p><strong>Why it matters for N47:</strong> The FAA projects 27% growth in remote pilot certifications and a 569% increase in the large drone fleet by 2030. Municipal airports with active runways are positioned to serve this growth. Airports that close their runways permanently surrender that position.</p>
-
-                <div class="callout callout-blue">
-                    <strong>Source:</strong> Federal Aviation Administration, Forecast and Performance Analysis Division (APO-100), Office of Aviation Policy and Plans. Published 2026.
-                </div>
-
-                <div class="card-actions">
-                    <a href="faa_uas_compendium_2026.pdf" class="btn btn-secondary" target="_blank">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9,15 12,18 15,15"/></svg>
-                        Read FAA Compendium (PDF)
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-
-<!-- FOOTER -->
 <footer class="site-footer">
     <p><strong>Prepared independently by Cliff Jurkiewicz</strong>, resident of Pottstown, Montgomery County, Pennsylvania.</p>
-    <p>All reports are citizen analysis, not official Borough documents. Every figure traces to public sources cited within each report.</p>
+    <p>These are citizen analyses, not official Borough documents. Every figure traces to public sources cited within each report.</p>
     <p style="margin-top:1rem;font-size:0.8rem">December 2026</p>
 </footer>
 
